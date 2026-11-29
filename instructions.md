@@ -10,12 +10,12 @@ A shedding card game for **2–5 players**.
 
 | Item | Count | Notes |
 | --- | ---: | --- |
-| Number Cards | 90 | 6 copies each of the numbers 1–15 |
-| Dice Cards | 7 | Let you roll to change the required run length |
-| Wild Cards | 10 | Stand in for any number 1–15 |
+| Number Cards | 84 | 6 copies each of the numbers 1–14 |
+| Dice Cards | 14 | Let you roll to change the required run length |
+| Wild Cards | 14 | Stand in for any number 1–14 |
 | Eight-sided die (d8) | 1 | |
 
-**Total: 107 cards and one die.**
+**Total: 112 cards and one die.**
 
 ---
 
@@ -36,7 +36,7 @@ A shedding card game for **2–5 players**.
 
 A **run** is a sequence of **2 or more consecutive ascending numbers**, such as 2‑3 or 8‑9‑10‑11.
 
-- Runs cannot wrap around from 15 back to 1.
+- Runs cannot wrap around from 14 back to 1.
 - A run's **length** is the number of *different* numbers in it.
 
 ### Stacking
@@ -47,7 +47,7 @@ You may play several copies of the same number in a run. Stacked copies do not a
 
 ### Wild Cards
 
-A Wild Card stands for any number from 1 to 15. You say what it is when you play it. A Wild can:
+A Wild Card stands for any number from 1 to 14. You say what it is when you play it. A Wild can:
 
 - fill a gap (5‑**W**‑7 is a run of 3),
 - extend a run at either end (5‑6‑**W** is a run of 3), or
@@ -133,59 +133,57 @@ To rank the other players, either keep playing until everyone has finished, or c
 
 | Card | Points |
 | --- | ---: |
-| Number Card (1–15) | Face value |
+| Number Card (1–14) | Face value |
 | Wild Card | 20 |
 | Dice Card | 20 |
 
 ---
 
-## Notes for the designer
+## FAQ
 
-The original rules sheet is kept in [instructions.original.md](instructions.original.md). This version includes the designer's second round of answers and the change to 10 Wild Cards.
+**Do I flip a face-down card on the same turn I play the card above it?**
+No. Playing the top card of a pile leaves the card beneath it face down. Flipping it is your whole action on a later turn.
 
-### Settled by the designer
+**What happens to a flipped card I can't play?**
+It stays face up on its pile. You can play it on a later turn like any other face-up pile card.
 
-| Question | Answer |
-| --- | --- |
-| Does the requirement ever come back down on its own? | Yes. If every player draws in turn, it resets to 2. |
-| When can a face-down card be uncovered? | On your turn, once the card above it has been played. It must be used or you lose your play. |
-| After a Dice Card roll, must the run be exactly the rolled length? | No. The rolled length or longer, or pass. |
-| After a 1 is rolled and a single is played, can the next player play a single? | No. The next player needs a run of 2 or more. |
-| Can you draw after rolling? | No. |
-| Can a run use several Wilds? | Yes, each standing for whatever number is needed. |
-| Can a Dice Card be in a run? | No. |
-| Do face-down cards count when scoring? | Yes. |
-| How many Wild Cards? | 10, making a 107-card deck. |
+**Can I draw even though I could have played a run?**
+Yes. You may always draw, or play a Dice Card, instead of playing a run.
 
-### Still assumed
+**Someone rolled a 1 and passed. What do I need to play?**
+The requirement of 1 passes to you, so you may play a single number. Once anyone plays a single, the requirement goes back to 2.
 
-These were not covered by the original or the answers above. Each is a suggestion.
+**Can a Wild be a duplicate of a number already in my run?**
+Yes. It stacks like any other copy and does not add to the run's length.
 
-| # | Open question | Ruling used here |
-| ---: | --- | --- |
-| 1 | The title was cut off ("uns"). | Assumed to be **Runs**. |
-| 2 | Is a newly uncovered card flipped on the same turn the card above it was played, or later? | Later: flipping is your whole action on a following turn. |
-| 3 | What happens to a flipped card that can't be played? | It stays face up on its pile and can be played on a later turn. |
-| 4 | "If you cannot play" can't be checked against a hidden hand. | You may draw or play a Dice Card even when you could have played a run. |
-| 5 | If a 1 is rolled and the roller passes, what does the next player face? | A requirement of 1, so they may play a single. |
-| 6 | Can a Wild be a stacked duplicate? Can a run be all Wilds? | Yes to both. |
-| 7 | Can a Dice Card be the opening play, or your last card? | Yes to both. |
-| 8 | What if the Draw Pile is empty and there is nothing to reshuffle? | Players pass; a full round of passes resets the requirement to 2. |
+**Can a run be made entirely of Wilds?**
+Yes.
 
-### Playtest numbers
+**Can a Dice Card be the first play of the game?**
+Yes.
 
-Computer players were run through 300 games at each player count with the 107-card deck (`node tools/simulate.js`). Every game finished and no game deadlocked. A "turn" is one player's go.
+**Can I go out by playing a Dice Card as my last card?**
+Yes. You win as soon as you have no cards left.
+
+**The Draw Pile is empty and there is nothing to reshuffle. What now?**
+A player who can't or won't play passes. If everyone passes in a row, the requirement resets to 2.
+
+---
+
+## Playtest notes
+
+Computer players were run through 300 games at each player count with the 112-card deck (`node tools/simulate.js`). Every game finished and none deadlocked. A "turn" is one player's go.
 
 | Players | Median turns | Slowest 1 in 10 games ran past |
 | ---: | ---: | ---: |
-| 2 | 54 | 132 |
-| 3 | 72 | 158 |
-| 4 | 90 | 164 |
-| 5 | 105 | 175 |
+| 2 | 38 | 92 |
+| 3 | 58 | 109 |
+| 4 | 69 | 119 |
+| 5 | 83 | 145 |
 
-These figures come from simple computer players, so treat them as a rough guide rather than a prediction of how long people will take. Without the stalled-run reset, the same games ran about twice as long (median 130–187 turns).
+These figures come from simple computer players, so treat them as a rough guide rather than a prediction of how long people will take.
 
-Two other things worth a look at the table:
+Two things worth watching at the table:
 
 - **Flipping costs nothing.** A failed flip ends your turn without a draw, so when you can't play, flipping is always better than drawing. If that feels too generous, make a failed flip also draw a card.
-- **The 5-player deal is tight.** Dealing 18 each uses 90 of the 107 cards, leaving a 17-card Draw Pile that runs out within a few rounds.
+- **The 5-player deal is tight.** Dealing 18 each uses 90 of the 112 cards, leaving a 22-card Draw Pile that runs out within a few rounds.

@@ -8,10 +8,10 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  var MAX_VALUE = 15;
+  var MAX_VALUE = 14;
   var COPIES = 6;
-  var DICE_CARDS = 7;
-  var WILD_CARDS = 10;
+  var DICE_CARDS = 14;
+  var WILD_CARDS = 14;
   var DIE_SIDES = 8;
   var PENALTY = 20; // points for a Wild or Dice card left at the end
 
