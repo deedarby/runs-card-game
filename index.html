@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Runs — card game</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Runs</h1>
+    <div class="topbar-actions">
+      <button id="btn-rules" type="button">Rules</button>
+      <button id="btn-new" type="button">New game</button>
+    </div>
+  </header>
+
+  <main id="setup" class="setup">
+    <h2>New game</h2>
+    <p class="muted">Get rid of every card in your hand and your three table piles by playing runs of consecutive numbers.</p>
+    <label class="field">Players
+      <select id="player-count">
+        <option value="2">2</option>
+        <option value="3" selected>3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+      </select>
+    </label>
+    <div id="seats" class="seats"></div>
+    <label class="check">
+      <input type="checkbox" id="opt-fresh" checked>
+      <span><strong>Fresh start</strong> (recommended variant): if every player draws in turn, the requirement resets to 2. Games run about half as long.</span>
+    </label>
+    <button id="btn-start" type="button" class="primary">Deal</button>
+    <p class="muted small">More than one human? Play pass-and-play on this device — hands are hidden between turns.</p>
+  </main>
+
+  <main id="table" class="table" hidden>
+    <section id="opponents" class="opponents"></section>
+
+    <section class="center">
+      <div class="center-block">
+        <div class="label">Draw Pile</div>
+        <div id="draw-pile"></div>
+      </div>
+      <div class="center-block grow">
+        <div class="label" id="center-label">Center Pile</div>
+        <div id="center-pile" class="fan"></div>
+      </div>
+      <div class="center-block">
+        <div class="label">Run to beat</div>
+        <div id="required" class="required"></div>
+        <div id="die" class="die" title="Last die roll"></div>
+      </div>
+    </section>
+
+    <section id="status" class="status"></section>
+
+    <section class="me">
+      <div class="me-head">
+        <span id="me-name" class="me-name"></span>
+        <span id="me-count" class="muted"></span>
+      </div>
+      <div class="me-cards">
+        <div>
+          <div class="label">Table piles</div>
+          <div id="my-piles" class="piles"></div>
+        </div>
+        <div class="grow">
+          <div class="label">Hand</div>
+          <div id="my-hand" class="hand"></div>
+        </div>
+      </div>
+      <div id="actions" class="actions"></div>
+      <div id="message" class="message"></div>
+    </section>
+
+    <details class="logbox" open>
+      <summary>Game log</summary>
+      <ol id="log" class="log"></ol>
+    </details>
+  </main>
+
+  <div id="overlay" class="overlay" hidden>
+    <div id="overlay-box" class="overlay-box"></div>
+  </div>
+
+  <template id="rules-template">
+    <h2>How to play</h2>
+    <p><strong>Goal:</strong> be first to get rid of every card in your hand and your three table piles.</p>
+    <h3>Runs</h3>
+    <ul>
+      <li>A run is 2 or more consecutive ascending numbers (8-9-10). No wrapping from 15 to 1.</li>
+      <li>You may stack copies of a number: 2, 2, 3, 3, 3 is still a run of <em>2</em>. Length counts different numbers only.</li>
+      <li>A Wild stands for any number 1–15: fill a gap, extend the run, or stack as a duplicate.</li>
+    </ul>
+    <h3>Your turn — do one of these</h3>
+    <ul>
+      <li><strong>Play a run</strong> at least as long as the run to beat. It doesn't have to connect to the last run. Your run's length becomes the new run to beat.</li>
+      <li><strong>Play a Dice Card</strong>: roll the d8 and the result becomes the run to beat. Then play a run of at least that length, or pass it on. On a roll of 1, single numbers count as runs until someone plays something longer.</li>
+      <li><strong>Flip a face-down pile card</strong>: if it can be legally played you must play it (with any other cards you like). If not, it stays face up and your turn ends.</li>
+      <li><strong>Draw one card</strong> and end your turn.</li>
+    </ul>
+    <h3>Table piles</h3>
+    <ul>
+      <li>The face-up card on top of each pile can be played like a card in your hand.</li>
+      <li>Face-down cards stay hidden until you flip them on a later turn.</li>
+    </ul>
+    <h3>Ending</h3>
+    <ul>
+      <li>First player with no cards anywhere wins. Everyone else scores what they have left — numbers at face value, Wilds and Dice Cards 20 each. Lowest is best.</li>
+    </ul>
+    <p class="muted small">Tap cards to select them, then choose an action. The Hint button selects a suggested play.</p>
+  </template>
+
+  <script src="js/engine.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
