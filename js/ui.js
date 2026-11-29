@@ -66,7 +66,7 @@
       };
     });
     clearTimeout(botTimer);
-    state = E.newGame({ players: players, options: { freshStart: $('opt-fresh').checked } });
+    state = E.newGame({ players: players });
     humans = [];
     players.forEach(function (p, i) { if (!p.isBot) humans.push(i); });
     viewer = humans.length ? humans[0] : null;
@@ -212,7 +212,7 @@
 
   function requirementText() {
     var r = state.required;
-    return r <= 1 ? 'Any run, or a single number.' : 'A run of ' + r + ' or more different numbers.';
+    return r <= 1 ? 'Any run, or one single number.' : 'A run of ' + r + ' or more different numbers.';
   }
 
   function renderOpponent(i) {
@@ -298,7 +298,7 @@
 
     var req = $('required');
     req.textContent = state.required + '+';
-    req.appendChild(el('small', null, state.required <= 1 ? 'singles allowed' : 'different numbers in a row'));
+    req.appendChild(el('small', null, state.required <= 1 ? 'a single is allowed' : 'different numbers in a row'));
 
     var die = $('die');
     die.textContent = state.lastRoll || '';

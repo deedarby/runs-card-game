@@ -27,10 +27,6 @@
       </select>
     </label>
     <div id="seats" class="seats"></div>
-    <label class="check">
-      <input type="checkbox" id="opt-fresh" checked>
-      <span><strong>Fresh start</strong> (recommended variant): if every player draws in turn, the requirement resets to 2. Games run about half as long.</span>
-    </label>
     <button id="btn-start" type="button" class="primary">Deal</button>
     <p class="muted small">More than one human? Play pass-and-play on this device — hands are hidden between turns.</p>
   </main>
@@ -92,15 +88,16 @@
     <ul>
       <li>A run is 2 or more consecutive ascending numbers (8-9-10). No wrapping from 15 to 1.</li>
       <li>You may stack copies of a number: 2, 2, 3, 3, 3 is still a run of <em>2</em>. Length counts different numbers only.</li>
-      <li>A Wild stands for any number 1–15: fill a gap, extend the run, or stack as a duplicate.</li>
+      <li>A Wild stands for any number 1–15: fill a gap, extend the run, or stack as a duplicate. Use as many Wilds in a run as you like. Dice Cards can never be in a run.</li>
     </ul>
     <h3>Your turn — do one of these</h3>
     <ul>
       <li><strong>Play a run</strong> at least as long as the run to beat. It doesn't have to connect to the last run. Your run's length becomes the new run to beat.</li>
-      <li><strong>Play a Dice Card</strong>: roll the d8 and the result becomes the run to beat. Then play a run of at least that length, or pass it on. On a roll of 1, single numbers count as runs until someone plays something longer.</li>
+      <li><strong>Play a Dice Card</strong>: roll the d8 and the result becomes the run to beat. Then play a run of at least that length, or pass it on. You can't draw after rolling. On a roll of 1, one single number (or a stack of one number) may be played; after that, runs must be 2 or more again.</li>
       <li><strong>Flip a face-down pile card</strong>: if it can be legally played you must play it (with any other cards you like). If not, it stays face up and your turn ends.</li>
       <li><strong>Draw one card</strong> and end your turn.</li>
     </ul>
+    <p>If every player draws in turn, the run to beat resets to 2.</p>
     <h3>Table piles</h3>
     <ul>
       <li>The face-up card on top of each pile can be played like a card in your hand.</li>

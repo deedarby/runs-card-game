@@ -51,4 +51,4 @@ All paths in the site are relative, so it works from any repository name.
 node tools/simulate.js 300
 ```
 
-This plays 300 games at each player count, with and without the Fresh Start variant, confirms that every game ends and that no card is lost or duplicated, and prints how long the games ran.
+This plays 300 games at each player count, with and without the stalled-run reset, confirms that every game ends and that no card is lost or duplicated, and prints how long the games ran.

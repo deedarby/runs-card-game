@@ -3,10 +3,11 @@
  * Plays bot-vs-bot games to sanity-check the rules.
  *   node tools/simulate.js [gamesPerSetup]
  * Checks that every game ends, that no card is ever lost or duplicated,
- * and reports how long games run with and without the "fresh start" house rule.
+ * and reports how long games run with and without the stalled-run reset.
  */
 'use strict';
 var E = require('../js/engine.js');
+var DECK = E.buildDeck().length;
 
 function rngFrom(seed) { // mulberry32
   return function () {
@@ -38,7 +39,7 @@ function playGame(players, seed, freshStart) {
   while (state.phase !== 'over') {
     var res = E.apply(state, E.suggest(state));
     if (!res.ok) throw new Error('bot made an illegal move: ' + res.error);
-    if (countCards(state) !== 102) throw new Error('card count is ' + countCards(state));
+    if (countCards(state) !== DECK) throw new Error('card count is ' + countCards(state));
     if (++steps > 20000) return { turns: state.turnCount, unfinished: true };
   }
   return { turns: state.turnCount, endedBy: state.endedBy };
@@ -47,7 +48,7 @@ function playGame(players, seed, freshStart) {
 function pct(sorted, p) { return sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * p))]; }
 
 var games = parseInt(process.argv[2], 10) || 500;
-console.log('players  freshStart  median  p90   max    rounds(median)  unfinished  deadlocks');
+console.log('players  stallReset  median  p90   max    rounds(median)  unfinished  deadlocks');
 [2, 3, 4, 5].forEach(function (n) {
   [false, true].forEach(function (fresh) {
     var turns = [];

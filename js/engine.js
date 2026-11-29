@@ -11,7 +11,7 @@
   var MAX_VALUE = 15;
   var COPIES = 6;
   var DICE_CARDS = 7;
-  var WILD_CARDS = 5;
+  var WILD_CARDS = 10;
   var DIE_SIDES = 8;
   var PENALTY = 20; // points for a Wild or Dice card left at the end
 
@@ -53,8 +53,9 @@
     var state = {
       rng: rng,
       options: {
-        // Optional house rule: if every player draws in turn, the requirement resets to 2.
-        freshStart: !!(config.options && config.options.freshStart)
+        // If every player draws in turn, the requirement resets to 2.
+        // On by default; only the simulator turns it off, for comparison.
+        freshStart: !(config.options && config.options.freshStart === false)
       },
       players: [],
       draw: shuffle(buildDeck(), rng),
@@ -134,6 +135,7 @@
 
   function minLength(required) {
     // A single number is only a "run" while the requirement is 1 (set by rolling a 1).
+    // Once a single is played the requirement goes back up to 2 (see playRun).
     return required <= 1 ? 1 : Math.max(2, required);
   }
 
@@ -293,7 +295,7 @@
     var cards = cardIds.map(function (id) { return removeOwned(p, id); });
     var shown = arrange(cards, length);
     state.center.push({ by: state.current, kind: 'run', cards: cards, length: length, shown: shown });
-    state.required = length;
+    state.required = Math.max(2, length); // after a single, the next run must be 2+
     state.drawStreak = 0;
     state.stuckStreak = 0;
     state.stuckResets = 0;
@@ -322,7 +324,7 @@
     state.stuckResets = 0;
     state.flippedId = null;
     log(state, p.name + ' plays a Dice Card and rolls ' + roll + ' - runs must now be ' +
-      (roll === 1 ? '1 or more (singles allowed)' : roll + ' or more') + '.');
+      (roll === 1 ? '1 or more (one single allowed)' : roll + ' or more') + '.');
     if (!checkWin(state)) state.phase = 'afterRoll';
     return { ok: true, roll: roll };
   }
@@ -374,7 +376,7 @@
     } else if (state.options.freshStart && state.drawStreak >= n && state.required !== 2) {
       state.required = 2;
       state.drawStreak = 0;
-      log(state, 'Everyone drew in turn - fresh start, the requirement resets to 2.');
+      log(state, 'Everyone drew in turn - the requirement resets to 2.');
     }
     endTurn(state);
     return { ok: true, card: card };
