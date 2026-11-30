@@ -22,11 +22,10 @@ A shedding card game for **2–5 players**.
 ## Setup
 
 1. **Deal.** Shuffle the deck and deal **18 cards** to each player (**24 each** in a 2-player game).
-2. **Build your piles.** Without looking at your cards, place 3 face down in a row in front of you, then 3 more face down on top of them. You now have 3 piles of 2 face-down cards.
-3. **Top the piles.** Still without looking, place 1 card **face up** on top of each pile. Each pile now holds 3 cards.
-4. **Form your hand.** Pick up your remaining cards (9, or 15 in a 2-player game). This is your hand; you may look at it.
-5. **Draw Pile.** Place the undealt cards face down in the center of the table.
-6. **First player.** Everyone rolls the d8. The highest roll goes first. Tied players re-roll until the tie is broken. Play proceeds clockwise.
+2. **Build your piles.** Without looking at your cards or choosing between them, take the first 9 and lay them **face up** in front of you as 3 piles of 3 cards. Overlap the cards in each pile so that all three can be seen and it is clear which one is on top.
+3. **Form your hand.** Pick up your remaining cards (9, or 15 in a 2-player game). This is your hand; keep it hidden from the other players.
+4. **Draw Pile.** Place the undealt cards face down in the center of the table.
+5. **First player.** Everyone rolls the d8. The highest roll goes first. Tied players re-roll until the tie is broken. Play proceeds clockwise.
 
 ---
 
@@ -69,11 +68,11 @@ Your run never has to connect to the numbers played before it — only its lengt
 
 ## On your turn
 
-Take **one** of these four actions.
+Take **one** of these three actions.
 
 ### 1. Play a run
 
-Play a run whose length is **equal to or greater than** the requirement, using cards from your hand, the face-up cards on your piles, or both.
+Play a run whose length is **equal to or greater than** the requirement, using cards from your hand, the top cards of your piles, or both.
 
 Fan the cards so everyone can see them, announce the length (and what any Wilds stand for), then square them up on the **Center Pile**. Your run's length is the new requirement.
 
@@ -92,16 +91,7 @@ Once you have rolled, you may **not** draw a card this turn.
 
 A Dice Card is always played on its own; it can never be part of a run.
 
-### 3. Flip a face-down pile card
-
-Once the face-up card on top of a pile has been played, you may turn the face-down card beneath it face up as your action on a later turn. This is a gamble — you don't know what it is.
-
-- **If it can be legally played, you must play it** this turn, alone or combined with other cards from your hand and face-up pile cards. A flipped Dice Card is played and rolled as normal.
-- **If it cannot be legally played**, you lose your play and your turn ends. You do not draw. The card stays face up on its pile and can be played on a later turn like any other face-up pile card.
-
-You may flip only one card per turn.
-
-### 4. Draw
+### 3. Draw
 
 Draw 1 card from the Draw Pile and end your turn.
 
@@ -111,9 +101,10 @@ You may always choose to draw, even if you could have played.
 
 ## Table piles
 
-- The **face-up card on top of a pile** may be played on any of your turns, exactly as if it were in your hand.
-- You may not look at a face-down card. It becomes available only once the card on top of it has been played, and only by flipping it (action 3).
-- Playing the top card of a pile does **not** reveal the card beneath it.
+- Every pile card is face up, so all players can see what is in every pile and the order the cards will come up.
+- Only the **top card** of each pile may be played. Play it on any of your turns, exactly as if it were in your hand.
+- Playing a top card uncovers the card beneath it. That card becomes the new top card and may be played **from your next turn** — never in the same play as the card that was covering it.
+- You may play the top cards of two or three different piles in the same run.
 
 ---
 
@@ -129,7 +120,7 @@ You may always choose to draw, even if you could have played.
 
 The first player to empty their hand **and** all three table piles wins immediately. You may go out on any action, including by playing a Dice Card as your last card.
 
-To rank the other players, either keep playing until everyone has finished, or count up the cards each player still holds — hand and piles. Face-down cards count too. **Lowest score is best.**
+To rank the other players, either keep playing until everyone has finished, or count up the cards each player still holds — hand and piles, including pile cards that are still covered. **Lowest score is best.**
 
 | Card | Points |
 | --- | ---: |
@@ -141,11 +132,17 @@ To rank the other players, either keep playing until everyone has finished, or c
 
 ## FAQ
 
-**Do I flip a face-down card on the same turn I play the card above it?**
-No. Playing the top card of a pile leaves the card beneath it face down. Flipping it is your whole action on a later turn.
+**Can I play a pile's top card and the card under it in the same run?**
+No. Only the card that is on top at the start of your turn can be played. The card beneath it is available from your next turn.
 
-**What happens to a flipped card I can't play?**
-It stays face up on its pile. You can play it on a later turn like any other face-up pile card.
+**Can I use top cards from more than one pile in a single run?**
+Yes. Each pile's top card is available, and you may combine them with each other and with cards from your hand.
+
+**Do I get to choose which cards go in my piles?**
+No. The pile cards are dealt without looking or choosing.
+
+**Can I play a pile card when my hand is empty?**
+Yes. Top cards can always be played, whether or not you have a hand.
 
 **Can I draw even though I could have played a run?**
 Yes. You may always draw, or play a Dice Card, instead of playing a run.
@@ -176,14 +173,14 @@ Computer players were run through 300 games at each player count with the 112-ca
 
 | Players | Median turns | Slowest 1 in 10 games ran past |
 | ---: | ---: | ---: |
-| 2 | 38 | 92 |
-| 3 | 58 | 109 |
-| 4 | 69 | 119 |
-| 5 | 83 | 145 |
+| 2 | 26 | 71 |
+| 3 | 41 | 81 |
+| 4 | 46 | 97 |
+| 5 | 56 | 104 |
 
 These figures come from simple computer players, so treat them as a rough guide rather than a prediction of how long people will take.
 
 Two things worth watching at the table:
 
-- **Flipping costs nothing.** A failed flip ends your turn without a draw, so when you can't play, flipping is always better than drawing. If that feels too generous, make a failed flip also draw a card.
+- **Open piles make the game faster and less of a gamble.** An earlier version dealt two cards of each pile face down and made players flip them blind. With every pile card face up, games ran about 30% shorter in simulation and nobody loses a turn to a bad flip.
 - **The 5-player deal is tight.** Dealing 18 each uses 90 of the 112 cards, leaving a 22-card Draw Pile that runs out within a few rounds.
