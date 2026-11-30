@@ -110,7 +110,7 @@
       return e;
     }
     if (card.type === 'num') {
-      e.style.setProperty('--hue', String((card.value - 1) * 24));
+      e.classList.add('num', card.value <= 7 ? 'warm' : 'cool');
       e.textContent = card.value;
       e.appendChild(el('span', 'corner', card.value));
       e.setAttribute('aria-label', String(card.value));
@@ -124,7 +124,7 @@
       }
     } else {
       e.classList.add('dice');
-      e.textContent = '⚄';
+      e.appendChild(el('span', 'hex', 'd8'));
       e.setAttribute('aria-label', 'Dice Card');
     }
     if (opts.selected) {
