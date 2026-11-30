@@ -264,8 +264,15 @@
       });
     }
     wrap.appendChild(card);
-    var under = pile.length - 1;
-    wrap.appendChild(el('div', 'pile-count', under > 0 ? '+' + under + ' under' : ''));
+    // Cards underneath, nearest the top first. Face-up ones are shown but can't be played yet.
+    var underRow = el('div', 'pile-under');
+    for (var u = pile.length - 2; u >= 0; u--) {
+      underRow.appendChild(pile[u].faceUp
+        ? cardEl(pile[u], { small: true })
+        : cardEl(pile[u], { small: true, back: true }));
+    }
+    if (pile.length > 1) underRow.setAttribute('title', 'Underneath - playable once the card above is gone');
+    wrap.appendChild(underRow);
     return wrap;
   }
 

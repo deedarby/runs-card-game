@@ -143,7 +143,10 @@ select, input[type="text"] {
 .me-cards { display: flex; gap: 22px; flex-wrap: wrap; }
 .piles { display: flex; gap: 10px; }
 .pile { display: grid; justify-items: center; gap: 3px; }
-.pile-count { font-size: 0.72rem; color: var(--muted); min-height: 1em; }
+.pile-under { display: flex; gap: 2px; min-height: 34px; opacity: 0.92; }
+.pile-under .card.small { width: 24px; height: 34px; font-size: 0.72rem; border-radius: 4px; border-width: 1px; }
+.pile-under .card.small.wild { font-size: 0.55rem; }
+.pile-under .card.small.dice { font-size: 0.9rem; }
 .hand, .fan { display: flex; flex-wrap: wrap; gap: 6px; min-height: var(--card-h); }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; min-height: 40px; }
 .message { min-height: 1.3em; margin-top: 6px; color: #fde68a; font-size: 0.92rem; }

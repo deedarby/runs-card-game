@@ -55,7 +55,10 @@
       options: {
         // If every player draws in turn, the requirement resets to 2.
         // On by default; only the simulator turns it off, for comparison.
-        freshStart: !(config.options && config.options.freshStart === false)
+        freshStart: !(config.options && config.options.freshStart === false),
+        // Demo variant: every pile card is dealt face up, but only the top card of a
+        // pile can be played. Pass openPiles: false for the original face-down piles.
+        openPiles: !(config.options && config.options.openPiles === false)
       },
       players: [],
       draw: shuffle(buildDeck(), rng),
@@ -81,7 +84,7 @@
       var k;
       for (k = 0; k < 6; k++) {
         var down = cards.shift();
-        down.faceUp = false;
+        down.faceUp = state.options.openPiles;
         piles[k % 3].push(down);
       }
       for (k = 0; k < 3; k++) {
